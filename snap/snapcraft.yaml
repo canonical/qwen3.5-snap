@@ -137,6 +137,21 @@ parts:
     stage-packages:
       - pciutils # lspci
 
+  # Used for NVIDIA vRAM and CUDA Capability detection.
+  # Only the binary is included to avoid staging libraries, which should instead be provided by the host through the opengl interface.
+  # The deb is fetched from the Ubuntu archive explicitly: on arm64 the NVIDIA sbsa repo
+  # outranks it with a transitional dummy nvidia-utils-580 that contains no nvidia-smi.
+  cli-nvidia-smi:
+    plugin: nil
+    override-build: |
+      cd $CRAFT_PART_BUILD
+      apt-get download nvidia-utils-580/noble-updates
+      dpkg-deb -x nvidia-utils-580_*.deb extracted
+
+      install -D -m 0755 extracted/usr/bin/nvidia-smi $CRAFT_PART_INSTALL/usr/bin/nvidia-smi
+      install -D -m 0644 extracted/usr/share/doc/nvidia-utils-580/copyright \
+        $CRAFT_PART_INSTALL/usr/share/doc/nvidia-utils-580/copyright
+
   webui:
     plugin: dump
     source: https://github.com/canonical/inference-snaps-webui/releases/download/v1.1.1/inference-snaps-webui.tar.xz
