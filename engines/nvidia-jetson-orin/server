@@ -3,6 +3,7 @@
 port="$(modelctl get http.port)"
 host="$(modelctl get http.host)"
 sleep_idle_seconds="$(modelctl get sleep-idle-seconds)"
+cache_ram="$(modelctl get cache-ram)"
 
 extra_args=()
 
@@ -37,6 +38,7 @@ exec llama-server \
   --port "$port" \
   --no-warmup \
   --sleep-idle-seconds "$sleep_idle_seconds" \
+  --cache-ram "$cache_ram" \
   --ctx-size 4096 \
   --parallel 1 \
   --batch-size 512 \
