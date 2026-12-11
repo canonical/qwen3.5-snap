@@ -26,3 +26,7 @@ model:
 
 configurations:
   sleep-idle-seconds: 600
+  # Host-RAM prompt cache size in MiB (llama-server --cache-ram); 0 disables it.
+  # llama.cpp's default (8192 MiB) exceeds the Orin Nano's RAM: with Qwen3.5 each
+  # cached prompt holds ~110 MiB, so distinct requests grow the server until OOM-kill.
+  cache-ram: 0
